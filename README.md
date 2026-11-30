@@ -25,6 +25,27 @@ The application is a server-rendered Spring MVC project with Thymeleaf views, a 
 | Local infrastructure | Docker Compose, optional phpMyAdmin |
 | Verification | JUnit 5, Mockito, Spring Boot integration tests, GitHub Actions |
 
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser --> Security[Spring Security]
+    Security --> MVC[Spring MVC controllers]
+    MVC --> Services[Service layer]
+    Services --> Repositories[JPA repositories]
+    Repositories --> DB[(MariaDB)]
+    MVC --> Views[Thymeleaf views]
+    Views --> Browser
+    Services --> External[Wikipedia image lookup]
+```
+
+A few places to start when reading the code:
+
+- [LeagueTableService](src/main/java/il/ac/jmc/matchday/service/LeagueTableService.java) — league standings.
+- [MatchService](src/main/java/il/ac/jmc/matchday/service/MatchService.java) and [MatchRepository](src/main/java/il/ac/jmc/matchday/repository/MatchRepository.java) — match logic and persistence.
+- [SecurityConfig](src/main/java/il/ac/jmc/matchday/config/SecurityConfig.java) — authentication and access rules.
+- [WikipediaLogoService](src/main/java/il/ac/jmc/matchday/service/WikipediaLogoService.java) — external image lookup.
+
 ## Run locally
 
 ### Prerequisites
